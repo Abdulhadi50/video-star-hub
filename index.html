@@ -3,15 +3,15 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>html,body,#root{margin:0;background:#f0f0f4}
 #app,#app *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-#app{--top:0px;--bot:0px;--bg:#f0f0f4;--sub:#8b8d94;--bl:#1d9bf0;--ink:#111;position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic',Tahoma,system-ui,-apple-system,'Segoe UI',sans-serif;user-select:none;-webkit-user-select:none}
+#app{--top:0px;--sa:0px;--cs:0px;--gap:0px;--bot:0px;--bg:#f0f0f4;--sub:#8b8d94;--bl:#1d9bf0;--ink:#111;position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic',Tahoma,system-ui,-apple-system,'Segoe UI',sans-serif;user-select:none;-webkit-user-select:none}
 #app svg{display:block}
 #app .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:0 16px 120px;scrollbar-width:none;animation:vsf .24s ease}
 #app .view::-webkit-scrollbar{display:none}
 @keyframes vsf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#app .hero{margin:0 -16px;padding:calc(34px + var(--top)) 16px 46px;text-align:center;color:#fff;background:none;position:relative}
+#app .hero{margin:0 -16px;padding:calc(34px + var(--top) + var(--gap)) 16px 46px;text-align:center;color:#fff;background:none;position:relative}
 #app .view.home::before{content:'';position:absolute;top:0;left:0;right:0;height:360px;z-index:0;background:linear-gradient(180deg,#1a93f5 0%,#2f9cf8 40%,#6bbcfb 70%,#f0f0f4 100%)}
 #app .view.home>*{position:relative;z-index:1}
-#app .tbar{position:absolute;top:0;left:0;right:0;height:calc(108px + var(--top));z-index:20;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(180deg,rgba(120,150,195,.34),rgba(120,150,195,0));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent 100%);mask-image:linear-gradient(180deg,#000 20%,transparent 100%)}
+#app .tbar{position:absolute;top:0;left:0;right:0;height:max(10dvh,calc(var(--top) + 14px));z-index:20;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(180deg,rgba(120,150,195,.34),rgba(120,150,195,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
 #app .tbar.on{opacity:1}
 #app .fbal{position:absolute;top:calc(var(--top) + 14px);left:16px;z-index:25;display:none;align-items:center;gap:4px;padding:4px 10px;border-radius:16px;font-weight:700;font-size:13px;line-height:1.2;color:#0f6fc2;direction:ltr;cursor:pointer;background:rgba(255,255,255,.06);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:0;box-shadow:none}
 #app .fbal.on{display:flex}
@@ -20,7 +20,7 @@
 #app .hero .num{display:flex;justify-content:center;align-items:center;gap:10px;font-size:52px;font-weight:700;line-height:1.25;margin-top:6px;direction:ltr}
 #app .hero .num svg{width:44px;height:44px}
 #app .hero .how{margin-top:4px;font-size:14px;color:#8defff;font-weight:600;cursor:pointer}
-#app .ttl{display:flex;align-items:center;justify-content:space-between;padding:calc(26px + var(--top)) 2px 14px}
+#app .ttl{display:flex;align-items:center;justify-content:space-between;padding:calc(26px + var(--top) + var(--gap)) 2px 14px}
 #app .ttl h1{font-size:22px;font-weight:700}
 #app .chip{display:flex;align-items:center;gap:6px;background:#fff;border-radius:20px;padding:7px 13px;font-weight:700;font-size:14px;direction:ltr;cursor:pointer}
 #app .chip svg{width:16px;height:16px}
@@ -62,7 +62,7 @@
 #app .btn.g{background:#e9eaee;color:#444}
 #app .btn svg{width:18px;height:18px}
 #app .back{all:unset;position:absolute;top:calc(14px + var(--top));right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;z-index:5;cursor:pointer}
-#app .dh{margin:0 -16px;padding:56px 16px 18px;text-align:center;background:linear-gradient(180deg,#d8ecff,#f0f0f4)}
+#app .dh{margin:0 -16px;padding:calc(56px + var(--top) + var(--gap)) 16px 18px;text-align:center;background:linear-gradient(180deg,#d8ecff,#f0f0f4)}
 #app .dh .art{width:120px;height:120px;margin:0 auto}
 #app .dh h2{font-size:21px;font-weight:700;margin-top:10px}
 #app .dh .s{color:var(--sub);font-size:14px;margin-top:2px}
@@ -101,6 +101,8 @@
 #app .acc small{color:var(--sub);font-size:13px}
 #app .acc .n{display:flex;justify-content:center;align-items:center;gap:8px;font-size:42px;font-weight:700;direction:ltr;margin:4px 0 12px}
 #app .acc .n svg{width:36px;height:36px}
+
+#app .back.hrt{right:auto;left:50%;transform:translateX(-50%);top:max(10px,calc(var(--sa) + (var(--cs) - 42px)/2));position:fixed;z-index:26}
 </style></head><body><div id="root"></div>
 <script>
 function mount(root) {
@@ -109,9 +111,9 @@ const $=s=>document.querySelector(s);
 const W=window.Telegram&&window.Telegram.WebApp;const INTG=!!(W&&W.platform&&W.platform!=='unknown');
 function tgInit(){if(!INTG)return;const app=document.getElementById('app');
 try{W.ready();W.expand();if(W.isVersionAtLeast&&W.isVersionAtLeast('8.0')&&W.requestFullscreen&&!W.isFullscreen)W.requestFullscreen();if(W.disableVerticalSwipes)W.disableVerticalSwipes();if(W.setHeaderColor)W.setHeaderColor('#f0f0f4');if(W.setBackgroundColor)W.setBackgroundColor('#f0f0f4')}catch(e){}
-const ins=()=>{const a=W.safeAreaInset||{top:0,bottom:0},b=W.contentSafeAreaInset||{top:0,bottom:0};app.style.setProperty('--top',((a.top||0)+(b.top||0))+'px');app.style.setProperty('--bot',(a.bottom||0)+'px')};
+const ins=()=>{const a=W.safeAreaInset||{top:0,bottom:0},b=W.contentSafeAreaInset||{top:0,bottom:0};app.style.setProperty('--top',((a.top||0)+(b.top||0))+'px');app.style.setProperty('--sa',(a.top||0)+'px');app.style.setProperty('--cs',(b.top||0)+'px');app.style.setProperty('--bot',(a.bottom||0)+'px')};
 ins();['safeAreaChanged','contentSafeAreaChanged','fullscreenChanged','viewportChanged'].forEach(ev=>{try{W.onEvent(ev,ins)}catch(e){}});
-W.BackButton.onClick(()=>{if(S.cid!=null)back();else go('store')})}
+let _bt=0;W.BackButton.onClick(()=>{const n=Date.now();if(n-_bt<350)return;_bt=n;if($('#modal').classList.contains('on')){close_();return}if(S.cid!=null)back();else go('store')});app.style.setProperty('--gap','22px')}
 const fmt=n=>n.toLocaleString('en');
 let uid=0;
 const grad=(a,b)=>{const i='g'+(++uid);return [i,`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`]};
@@ -155,13 +157,13 @@ function renderNav(){const n=$('#nav');if(!n.dataset.b){n.innerHTML='<div class=
 n.querySelectorAll('button').forEach(b=>b.classList.toggle('act',b.dataset.k===S.tab));$('#ind').style.setProperty('--i',S.tabs.indexOf(S.tab));n.classList.toggle('hid',!!S.cid)}
 function render(){const V=$('#views');let h='';
 if(S.cid){const c=courses.find(x=>x.id===S.cid),o=S.own.has(c.id),sv=S.saved.has(c.id);
-h=`<div class="view">${INTG?'':`<button class="back" data-c="back()">${IC.back}</button>`}<button class="back" style="right:auto;left:14px;color:${sv?'#ef4444':'#9ca3af'}" data-c="tg(${c.id})"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 21.500s-9-5.700-9-12A5 5 0 0112 6.800 5 5 0 0121 9.500c0 6.300-9 12-9 12z"/></svg></button>
+h=`<div class="view">${INTG?'':`<button class="back" data-c="back()">${IC.back}</button>`}<button class="back hrt" style="color:${sv?'#ef4444':'#9ca3af'}" data-c="tg(${c.id})"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 21.500s-9-5.700-9-12A5 5 0 0112 6.800 5 5 0 0121 9.500c0 6.300-9 12-9 12z"/></svg></button>
 <div class="dh"><div class="art">${A(c.a)}</div><h2>${c.t}</h2><div class="s">${c.n} درس · ${c.h} ساعات</div></div>
 <div class="card"><div class="txt"><small>الوصف</small>${c.d}</div></div>
 <div class="card"><div class="txt"><small>التعليمات</small>${c.ins.map((x,i)=>(i+1)+'. '+x).join('<br>')}</div></div>
 <div class="sl">الدروس</div><div class="card">${c.ls.map((l,i)=>`<div class="li ${o?'tap':''}" ${o?`data-c="toast('تشغيل: ${l}')"`:''}>${o?IC.play:IC.lock}<div class="t">${i+1}. ${l}</div></div>`).join('')}</div><div style="height:90px"></div></div>
 <div class="bar">${o?'<button class="btn g">تم الشراء</button>':`<button class="btn" data-c="buy(${c.id})">شراء ${fmt(c.p)} ${dia('#fff')}</button>`}</div>`;
-V.innerHTML=h;renderNav();if(INTG){try{(S.cid!=null||S.tab!=='store')?W.BackButton.show():W.BackButton.hide()}catch(e){}}return}
+V.innerHTML=h;renderNav();post();return}
 if(S.tab==='store')h=`<div class="view home"><div class="hero"><div class="lb">ماسات المتجر</div><div class="num">${fmt(S.bal)} ${diaBig()}</div><div class="how" data-c="go('acc')">شحن رصيد تجريبي ›</div></div>
 <div class="card"><div class="feat"><div class="tx"><div class="st">${IC.clock} ينتهي خلال 3 أيام</div><h3>عرض الأسبوع</h3><p>خصم 40% على دورات التصميم لفترة محدودة</p><button class="pill" data-c="open_(5)">تصفح العرض</button></div><div class="art">${A('gift')}</div></div></div>
 <div class="card"><div class="how2"><div class="h">كيف تشتري</div><div class="r"><div class="ic" style="width:52px;height:52px">${A('chan').replace('<svg','<svg width="34" height="34"')}</div><div class="t"><b>افتح الدورات بالماسات</b><small>تبدأ الأسعار من 90 ${dia()}</small></div>${IC.chev}</div></div></div>
@@ -172,9 +174,11 @@ if(S.tab==='acc'){h=`<div class="view"><div class="ttl"><h1>حسابي</h1><span
 <div class="sl">باقات الشحن التجريبية</div><div class="card">${[100,500,1000].map(n=>`<div class="li tap" data-c="topup(${n})">${dia('#1d9bf0','width="26" height="26"')}<div class="t">${fmt(n)} ماسة<small>مجاني للتجربة</small></div>${IC.chev}</div>`).join('')}</div>
 <div class="sl">مشترياتي</div><div class="card">${S.own.size?courses.filter(c=>S.own.has(c.id)).map(c=>`<div class="li tap" data-c="open_(${c.id})"><div class="mini">${A(c.a)}</div><div class="t">${c.t}</div><div class="v">${fmt(c.p)} ${dia()}</div></div>`).join(''):'<div class="li"><div class="t" style="color:#8b8d94">ما في مشتريات بعد</div></div>'}</div><div class="empty" style="padding:10px">كل شي هنا تجريبي: لا دفع حقيقي ولا بيانات.</div></div>`}
 V.innerHTML=h;renderNav();
-const tb=$('#tbar'),vw=V.querySelector('.view'),T={store:'المتجر',chan:'القنوات المدفوعة',saved:'المحفوظ',acc:'حسابي'};
+post()}
+function post(){const V=$('#views');const tb=$('#tbar'),vw=V.querySelector('.view'),T={store:'المتجر',chan:'القنوات المدفوعة',saved:'المحفوظ',acc:'حسابي'};
 tb.classList.remove('on');const fb=$('#fbal');fb.innerHTML=`${fmt(S.bal)} ${dia('#1d9bf0','width="14" height="14"')}`;fb.classList.toggle('on',S.tab!=='store'&&S.cid==null);
-if(vw&&S.cid==null)vw.addEventListener('scroll',()=>tb.classList.toggle('on',vw.scrollTop>24),{passive:true});}
+if(vw&&S.cid==null)vw.addEventListener('scroll',()=>tb.classList.toggle('on',vw.scrollTop>24),{passive:true});
+if(INTG){try{(S.cid!=null||S.tab!=='store')?W.BackButton.show():W.BackButton.hide()}catch(e){}}}
 function go(t){S.tab=t;S.cid=null;render()}
 function open_(id){S.cid=id;render()}
 function back(){S.cid=null;render()}
